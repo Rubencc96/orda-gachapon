@@ -1,11 +1,12 @@
 Quiero crear una aplicación web estática orientada a móvil (portrait) que simule sacar un gachapon en primera persona con estética de videojuego arcade / JRPG de 16 bits. La web se alojará en GitHub Pages, por lo que debe usar exclusivamente HTML5, CSS3 y JavaScript Vanilla (sin bundlers complejos) y rutas estrictamente relativas (`./assets/...`).
 
 ### 1. Estructura de archivos del proyecto
-Asume que ya tengo estos archivos dentro de `./assets/` (ajusta las extensiones si uso `.png` o `.wav`):
+Asume que ya tengo estos archivos dentro de `./assets/`:
 - `./assets/inicio.jpg` (frame estático inicial de la máquina parada)
 - `./assets/gacha.mp4` (vídeo vertical editado sin audio con los 3 clips seguidos)
-- `./assets/giro.mp3` (sonido real extraído del giro de la tuerca)
-- `./assets/bola.mp3` (sonido real extraído de la caída de la bola)
+- `./assets/moneda.wav` (sonido real extraído de echar una moneda)
+- `./assets/rueda.wav` (sonido real extraído del giro de la tuerca)
+- `./assets/bola.wav` (sonido real extraído de la caída de la bola)
 
 Crea los archivos `index.html`, `style.css` y `app.js` en la raíz del proyecto.
 
@@ -14,9 +15,9 @@ Define al principio de `app.js` una constante `CONFIG` para ajustar tiempos, mon
 - `MIN_COINS`: 3
 - `MAX_COINS`: 8
 - `COIN_DIALOGUE_CHANCE`: 0.45 (probabilidad de 0 a 1 de que salte un comentario al echar una moneda intermedia; los momentos clave como inicio, desbloqueo, caída y victoria siempre muestran diálogo)
-- `COIN_CLIP`: `{ start: [SEGUNDO_INICIO_MONEDA], end: [SEGUNDO_FIN_MONEDA] }`
-- `TURN_CLIP`: `{ start: [SEGUNDO_INICIO_GIRO], end: [SEGUNDO_FIN_GIRO] }`
-- `DROP_CLIP`: `{ start: [SEGUNDO_INICIO_BOLA], end: [SEGUNDO_FIN_BOLA] }`
+- `COIN_CLIP`: `{ start: 00:00, end: 01:24 }`
+- `TURN_CLIP`: `{ start: 02:00, end: 05:00 }`
+- `DROP_CLIP`: `{ start: 05:00, end: 09:10 }`
 - `TURN_DEGREES_NEEDED`: 720 (dos vueltas completas de dedo para completar el giro)
 - `DIALOGUES`: Objeto donde **cada clave es un array de strings** para poder añadir más frases fácilmente. Incluye soporte para el placeholder `{coins}` (sustituido por el número actual de monedas echadas) y añade 3-4 frases variadas de ejemplo en cada lista:
   - `START` (al iniciar en `0€`):

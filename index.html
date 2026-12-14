@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#08080f">
+  <title>Gachapon 16-Bit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="arcade-shell">
+    <main id="game-stage" class="game-stage" aria-label="Máquina de Gachapon">
+      <!-- Media Layer -->
+      <div class="media-layer">
+        <video
+          id="gacha-video"
+          class="stage-media stage-video is-hidden"
+          src="./assets/gacha.mp4"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <img
+          id="start-image"
+          class="stage-media stage-image"
+          src="./assets/inicio.jpg"
+          alt="Máquina de gachapon lista para jugar"
+          draggable="false"
+        >
+      </div>
+
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-badge" role="status" aria-live="polite">
+          <span class="coin-icon" aria-hidden="true">€</span>
+          <span class="hud-label">GASTADO:</span>
+          <span id="coin-counter" class="hud-value">0 €</span>
+        </div>
+      </header>
+
+      <!-- JRPG Dialogue Box (Upper Third) -->
+      <section
+        id="dialogue-box"
+        class="dialogue-box is-hidden"
+        role="region"
+        aria-live="polite"
+        aria-label="Diálogo"
+      >
+        <div class="dialogue-inner">
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <span id="dialogue-cursor" class="dialogue-cursor" aria-hidden="true">▼</span>
+        </div>
+      </section>
+
+      <!-- Interactive Dial Zone (Center, enabled only in READY_TO_TURN) -->
+      <div
+        id="dial-zone"
+        class="dial-zone is-disabled"
+        aria-label="Zona táctil para girar la ruleta en sentido horario"
+        aria-hidden="true"
+      >
+        <div class="dial-ring" id="dial-ring">
+          <svg class="dial-arrow-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <filter id="pixel-glow">
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Dashed outer pixel-feel arc -->
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              fill="none"
+              stroke="rgba(255, 221, 68, 0.35)"
+              stroke-width="4"
+              stroke-dasharray="8 6"
+            />
+            <!-- Clockwise glowing arrow arc -->
+            <path
+              d="M 60 12 A 48 48 0 1 1 18 84"
+              fill="none"
+              stroke="#ffdd44"
+              stroke-width="6"
+              stroke-linecap="square"
+              filter="url(#pixel-glow)"
+            />
+            <!-- Arrowhead pointing clockwise -->
+            <polygon
+              points="12,71 27,79 10,89"
+              fill="#ffdd44"
+              filter="url(#pixel-glow)"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Controls -->
+      <footer class="hud-bottom">
+        <!-- State: INSERT_COINS -->
+        <button id="insert-coin-btn" class="arcade-btn" type="button">
+          <span class="btn-coin-glyph" aria-hidden="true">◉</span>
+          <span>ECHAR 1€</span>
+        </button>
+
+        <!-- State: READY_TO_TURN -->
+        <div id="turn-hud" class="turn-hud is-hidden" aria-live="polite">
+          <div class="turn-prompt">¡GIRA LA RULETA! ↻</div>
+          <div class="progress-frame" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="turn-progressbar">
+            <div id="turn-progress-fill" class="progress-fill"></div>
+            <span id="turn-progress-label" class="progress-label">0%</span>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Pixel Confetti Canvas -->
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <!-- State: VICTORY Modal -->
+      <div
+        id="victory-modal"
+        class="victory-backdrop is-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="victory-title"
+        aria-hidden="true"
+      >
+        <div class="victory-window">
+          <div class="victory-stars" aria-hidden="true">★ ★ ★</div>
+          <h1 id="victory-title" class="victory-title">¡HAS CONSEGUIDO UNA CÁPSULA!</h1>
+          <div class="capsule-badge" aria-hidden="true">
+            <div class="pixel-capsule"></div>
+          </div>
+          <p id="victory-subtitle" class="victory-subtitle"></p>
+          <button id="replay-btn" class="arcade-btn replay-btn" type="button">
+            VOLVER A JUGAR
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CRT Scanlines & Vignette Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
