@@ -1,33 +1,14 @@
 'use strict';
 
+
 /* =========================================================
-   CONFIGURACIÓN FÁCIL (AJUSTABLE SIN TOCAR LA LÓGICA)
+   LECTURA DE PARÁMETROS DE URL
    ========================================================= */
 
-const CONFIG = {
-  MIN_COINS: 3,
-  MAX_COINS: 8,
-  COIN_DIALOGUE_CHANCE: 0.45, // Probabilidad (0 a 1) de comentario en monedas intermedias
+const urlParams = new URLSearchParams(window.location.search);
+const IS_KINDER = urlParams.get('kinder') === '1';
 
-  // FPS del vídeo para interpretar timecodes 'SS:FF' (también acepta segundos decimales, ej: 1.8)
-  VIDEO_FPS: 30,
-  COIN_CLIP: { start: '00:00', end: '01:24' }, // 0.00s -> 1.80s
-  TURN_CLIP: { start: '02:00', end: '05:00' }, // 2.00s -> 5.00s
-  DROP_CLIP: { start: '05:00', end: '09:10' }, // 5.00s -> 9.33s
-
-  TURN_DEGREES_NEEDED: 1440, // cuatro vueltas completas (1440°)
-  TYPEWRITER_SPEED_MS: 25,  // Velocidad del texto letra a letra (~25ms)
-
-  AUDIO: {
-    COIN: './assets/moneda.wav',
-    TURN: './assets/rueda.wav',
-    DROP: './assets/bola.wav',
-  },
-
-  // Si se pone a true, suma además un pitido de moneda 8-bit sobre moneda.wav
-  ENABLE_SYNTH_COIN_SFX: false,
-
-  DIALOGUES: {
+const DIALOGUES_DEFAULT = {
     START: [
       'Hmmmmm gambling, como a mi me gusta.',
       'CHIKAWAAA',
@@ -59,6 +40,7 @@ const CONFIG = {
       'Tío, {coins}€?? Ya puede salir Hachiware a limpiarme la casa después de esto.',
       'Mira macho, si después de echar {coins}€ no me sale Chikawa me pego un tiro.',
       'Al fin, cojones. Que han sido {coins} pavazos.',
+      'Joder como traga dinero esta jodida, si va a ser mejor intentar jugar al Fortnite para el token pirata.'
     ],
     DISPENSING: [
       'Ven a mi MOMONGA',
@@ -67,10 +49,91 @@ const CONFIG = {
     ],
     VICTORY: [
       'VAMOS, AL FIN LA FIGURITA QUE QUERÍA.',
-      'Va va va, que esta vez estaba la máquina calentita.',
+      'Piensa rápido',
+      'Va va va, estaba calentita la máquina. Qué figurita será?.',
       'No es el token pirata, pero al menos solo he gastado {coins}€ y no toda mi salud mental jugando Fortnite.',
     ],
+  }
+
+const DIALOGUES_KINDER = {
+    START: [
+      'Hmmmmm gambling, como a mi me gusta.',
+      'CHIKAWAAA',
+      'Están raros hoy los gachas de la orda, por qué están a 16-bits???',
+    ],
+    COIN_LOCKED_NORMAL: [
+      'Una monedita más jiji',
+      'No estoy muy segura de que esta sea la mejor manera de gastar mi dinero...',
+      'Venga va, ya casi está, una monedita más',
+      'Todavía no cede la bicha.',
+      'Me tocará Buggy? Espera, eso no era en los kinder Joy??'
+    ],
+    COIN_LOCKED_EXPENSIVE: [
+      'Desde cuándo los gachas de la orda tienen precio dinámico, qué es esto TICKETMASTER????.',
+      'POR QUÉ QUIERES MÁS DINERO, SI YA HE ECHADO {coins}€.',
+      'UFFFFF, que ya he echado {coins}€, me estoy chinando.',
+      'TIO, YA VAN {coins}€, I am gonna kill my frog.',
+      'Tío, por {coins}€ espero que al menos me de algo de chocolate también.'
+    ],
+    UNLOCK_BARGAIN: [
+      'De auténticos locardos, solo 3€',
+      'Ya puedo girar la ruleta?? Pero si eran 4 pavos. Bueno, por el culo.',
+      'Solo 3€??? Entra como pito en culo la verdad.',
+    ],
+    UNLOCK_FAIR: [
+      'A por mi muñequito.',
+      'MOMONGA VOY A POR TIIIII.',
+      'Espero que no sea Hachiware.',
+      'Luffymosis?'
+    ],
+    UNLOCK_EXPENSIVE: [
+      'Tío, {coins}€?? Ya puede salir Hachiware a limpiarme la casa después de esto.',
+      'Mira macho, si después de echar {coins}€ no me sale Chikawa me pego un tiro.',
+      'Al fin, cojones. Que han sido {coins} pavazos.',
+      'Joder como traga dinero esta jodida, si va a ser mejor intentar jugar al Fortnite para el token pirata.'
+    ],
+    DISPENSING: [
+      'Ven a mi MOMONGA',
+      'A ver dónde está la bolita',
+      'En estas gasto mi dinero... PERO QUIERO MIS FIGURITAS DE PONPONPURIN... ah no eso era otra...',
+    ],
+    VICTORY: [
+      'VAMOS, AL FIN LA FIGURITA QUE QUERÍA.',
+      'Piensa rápido',
+      'Va va va, estaba calentita la máquina. Qué figurita será?.',
+      'No es el token pirata, pero al menos solo he gastado {coins}€ y no toda mi salud mental jugando Fortnite.',
+      'Ciertamente {coins}€ por un Kinder Joy me parece un poco excesivo.'
+
+    ],
+  }
+/* =========================================================
+   CONFIGURACIÓN FÁCIL (AJUSTABLE SIN TOCAR LA LÓGICA)
+   ========================================================= */
+
+const CONFIG = {
+  MIN_COINS: 3,
+  MAX_COINS: 8,
+  COIN_DIALOGUE_CHANCE: 0.45, // Probabilidad (0 a 1) de comentario en monedas intermedias
+
+  // FPS del vídeo para interpretar timecodes 'SS:FF' (también acepta segundos decimales, ej: 1.8)
+  VIDEO_FPS: 30,
+  COIN_CLIP: { start: '00:00', end: '01:24' }, // 0.00s -> 1.80s
+  TURN_CLIP: { start: '02:00', end: '05:00' }, // 2.00s -> 5.00s
+  DROP_CLIP: { start: '05:00', end: '09:10' }, // 5.00s -> 9.33s
+
+  TURN_DEGREES_NEEDED: 1440, // cuatro vueltas completas (1440°)
+  TYPEWRITER_SPEED_MS: 25,  // Velocidad del texto letra a letra (~25ms)
+
+  AUDIO: {
+    COIN: './assets/moneda.wav',
+    TURN: './assets/rueda.wav',
+    DROP: './assets/bola.wav',
   },
+
+  // Si se pone a true, suma además un pitido de moneda 8-bit sobre moneda.wav
+  ENABLE_SYNTH_COIN_SFX: false,
+
+  DIALOGUES: IS_KINDER ? DIALOGUES_KINDER : DIALOGUES_DEFAULT,
 };
 
 /* =========================================================
