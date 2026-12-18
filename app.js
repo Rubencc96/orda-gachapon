@@ -79,6 +79,7 @@ const DIALOGUES_KINDER = {
       'De auténticos locardos, solo 3€',
       'Ya puedo girar la ruleta?? Pero si eran 4 pavos. Bueno, por el culo.',
       'Solo 3€??? Entra como pito en culo la verdad.',
+      'Ojo 3€, vale como un Ussop.'
     ],
     UNLOCK_FAIR: [
       'A por mi muñequito.',
@@ -96,14 +97,15 @@ const DIALOGUES_KINDER = {
       'Ven a mi MOMONGA',
       'A ver dónde está la bolita',
       'En estas gasto mi dinero... PERO QUIERO MIS FIGURITAS DE PONPONPURIN... ah no eso era otra...',
+      'Se que la máquina es de Chikawa... Pero estaría guapa una figurincha de One Piece para qué metir.'
     ],
     VICTORY: [
-      'VAMOS, AL FIN LA FIGURITA QUE QUERÍA.',
-      'Piensa rápido',
+      'VAMOS, SERÁ LA FIGURITA QUE QUERÍA??',
+      'Piensa rápido.',
       'Va va va, estaba calentita la máquina. Qué figurita será?.',
       'No es el token pirata, pero al menos solo he gastado {coins}€ y no toda mi salud mental jugando Fortnite.',
-      'Ciertamente {coins}€ por un Kinder Joy me parece un poco excesivo.'
-
+      'Ciertamente {coins}€ por un Kinder Joy me parece un poco excesivo.',
+      'Dulce dulce victoria. Espera, un Kinder Joy?'
     ],
   }
 /* =========================================================
